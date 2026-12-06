@@ -31,6 +31,17 @@ jobs:
             git commit -m "فكّ حزمة المصدر [skip ci]" || true
             git push || true
           fi
+      - name: Unpack the iOS project if it is not there yet
+        run: |
+          if [ ! -d ios ]; then
+            curl -sSL -o /tmp/ios.zip "https://github.com/MrAbdullaElgonady/watr/releases/download/v1.0.1/watr-ios.zip"
+            unzip -q -o /tmp/ios.zip -d .
+            git config user.name "watr-bot"
+            git config user.email "watr-bot@users.noreply.github.com"
+            git add -A
+            git commit -m "إضافة مشروع الآيفون [skip ci]" || true
+            git push || true
+          fi
 
   android:
     needs: unpack
